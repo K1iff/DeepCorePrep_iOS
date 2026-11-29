@@ -1,0 +1,43 @@
+name: RAGAssessmentApp
+targets:
+  RAGAssessmentApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - RAGAssessmentApp
+    resources:
+      - RAGAssessmentApp/Assets.xcassets
+    info:
+      path: RAGAssessmentApp/Info.plist
+    entitlements:
+      - RAGAssessmentApp/RAGAssessmentApp.entitlements
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        ENABLE_PREVIEWS: "YES"
+        CODE_SIGN_STYLE: "Automatic"
+        DEVELOPMENT_TEAM: ""
+    dependencies:
+      - package: supabase-swift
+      - package: swift-composable-architecture
+
+packages:
+  supabase-swift:
+    url: https://github.com/supabase/supabase-swift
+    from: "2.0.0"
+  swift-composable-architecture:
+    url: https://github.com/pointfreeco/swift-composable-architecture
+    from: "1.0.0"
+
+schemes:
+  RAGAssessmentApp:
+    build:
+      targets:
+        RAGAssessmentApp: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+    archive:
+      config: Release
